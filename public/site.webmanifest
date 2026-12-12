@@ -1,0 +1,25 @@
+{
+  "name": "مشتل المونسية",
+  "short_name": "المونسية",
+  "description": "مشتل المونسية — مشتل في الرياض مفتوح 24 ساعة: نباتات داخلية وخارجية، نخيل وشتلات وخدمات تنسيق حدائق.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4faf6",
+  "theme_color": "#22577a",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

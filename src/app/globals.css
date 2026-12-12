@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design system — مشتل المونسية (Al Munsia Nursery)
+
+   Palette built on the suggested brand direction:
+   Baltic Blue #22577a · Tropical Teal #38a3a5 · Mint Leaf #57cc99
+   Light Green #80ed99 · Tea Green #c7f9cc
+   on a faint green-tinted white surface.
+   ------------------------------------------------------------------ */
+@theme {
+  /* Surfaces */
+  --color-mist: #f4faf6;
+  --color-paper: #ffffff;
+  --color-leaf: #e8f6ec;
+  --color-tea: #c7f9cc;
+  --color-chip: #eef4ef;
+
+  /* Ink */
+  --color-ink: #1c4360;
+  --color-ink-soft: #4b6477;
+  --color-on-dark: #cfe6da;
+
+  /* Brand */
+  --color-baltic: #22577a;
+  --color-baltic-deep: #163e58;
+  --color-teal: #38a3a5;
+  --color-teal-deep: #22767b;
+  --color-mint: #57cc99;
+  --color-mint-soft: #80ed99;
+  --color-whatsapp: #12813f;
+
+  /* Lines */
+  --color-line: #d9e9dd;
+  --color-line-strong: #b7d4c0;
+
+  /* Motion */
+  --animate-fade-up: fade-up 0.6s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/*
+ * Font tokens reference the next/font CSS variable which lives on <body>,
+ * so they are declared `inline` to resolve at their point of use.
+ */
+@theme inline {
+  --font-display: var(--font-alyamama), "Segoe UI", Tahoma, system-ui,
+    sans-serif;
+  --font-body: var(--font-alyamama), "Segoe UI", Tahoma, system-ui,
+    sans-serif;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-alyamama), "Segoe UI", Tahoma, system-ui,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* Anchor offset for the sticky header */
+:target,
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Accessible, visible focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-teal-deep);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip link — parked above the viewport until focused (RTL-safe:
+   vertical offsets never create horizontal scroll) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 0.625rem;
+  background: var(--color-baltic-deep);
+  color: #fff;
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Native details marker reset (FAQ accordion) */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details > summary:hover {
+  color: var(--color-teal-deep);
+}
+
+/* Tabular numerals for phone numbers / coordinates */
+.nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* FAQ chevron rotation when the item is open */
+details[open] .faq-chev {
+  transform: rotate(180deg);
+}
+
+/* Gallery / work figure hover micro-interaction */
+.gallery-item img {
+  transition: transform 0.5s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+/* Decorative dotted leaf pattern (used on light sections) */
+.dot-pattern {
+  background-image: radial-gradient(
+    var(--color-teal) 1.2px,
+    transparent 1.3px
+  );
+  background-size: 18px 18px;
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
