@@ -21,7 +21,7 @@ npm run lint       # فحص ESLint
 ### التصدير الثابت والنشر
 
 ```bash
-# تصدير ثابت كامل إلى out/ (يستخدمه نشر Zcode Sites)
+# تصدير ثابت كامل إلى out/ (يستخدمه نشر ZCode Sites)
 NEXT_STATIC_EXPORT=1 NEXT_PUBLIC_SITE_URL=<النطاق-العلني> npm run build
 ```
 
