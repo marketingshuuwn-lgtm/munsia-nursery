@@ -17,8 +17,12 @@ export function buildMetadata({
   ogImage?: string;
 }): Metadata {
   const site = getSiteContent();
-  const origin = site.business.siteUrl;
-  const canonical = path === "/" ? origin + "/" : origin + path;
+  const origin = site.business.siteUrl.replace(/\/$/, "");
+  const canonical = path === "/" ? `${origin}/` : `${origin}${path}`;
+  const imagePath = ogImage ?? site.meta.ogImage;
+  const imageUrl = imagePath.startsWith("http")
+    ? imagePath
+    : `${origin}${imagePath}`;
 
   return {
     title,
@@ -33,8 +37,10 @@ export function buildMetadata({
       locale: "ar_SA",
       images: [
         {
-          url: origin + (ogImage ?? site.meta.ogImage),
+          url: imageUrl,
           alt: site.business.name,
+          width: 1200,
+          height: 630,
         },
       ],
       type: "website",
@@ -43,7 +49,18 @@ export function buildMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [ogImage ?? site.meta.ogImage],
+      images: [imageUrl],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
   };
 }
