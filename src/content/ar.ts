@@ -49,8 +49,6 @@ export const ar: SiteContent = {
     whatsappNumber: "966578543034",
     whatsappMessage: WHATSAPP_MESSAGE,
     mapsUrl: MAPS_URL,
-    // Embed pins the marker on the listing's exact coordinates with the
-    // nursery name as the label — no text search, so the pin never drifts.
     mapsEmbedUrl:
       "https://maps.google.com/maps?q=24.9155588,46.8110967(%D9%85%D8%B4%D8%AA%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D9%86%D8%B3%D9%8A%D8%A9)&z=16&hl=ar&output=embed",
     geo: { lat: 24.9155588, lng: 46.8110967 },
@@ -337,7 +335,7 @@ export const ar: SiteContent = {
 
   locationSection: {
     kicker: "الموقع والساعات",
-    title: "زورونا في أي ساعة — نحن مفتوحون على مدار الساعة",
+    title: "زورونا في أي وقت — المشتل مفتوح 24 ساعة",
     lead: "نحن في شرق الرياض على طريق الثمامة بحي المونسية، ونرحّب بك في أي وقت من ليل أو نهار.",
     addressLabel: "العنوان",
     addressValue: "طريق الثمامة، حي المونسية، الرياض 16331",
@@ -428,7 +426,6 @@ export const ar: SiteContent = {
     mapsLabel: "موقعنا على خرائط جوجل",
     copyright: "جميع الحقوق محفوظة",
     designCredit: "التصميم: وكالة نقرة",
-    /** The design credit as a WhatsApp CTA to the design agency. */
     designCreditCta: {
       label: "تصميم الموقع: وكالة نقرة",
       href: "https://api.whatsapp.com/send/?phone=966567595371&text=مرحباً+وكالة+نقرة،+أرغب+في+تصميم+موقع+إلكتروني&type=phone_number&app_absent=0",
