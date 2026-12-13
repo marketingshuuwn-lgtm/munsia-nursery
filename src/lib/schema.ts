@@ -8,7 +8,7 @@ import { getSiteContent } from "@/lib/content";
 export function siteSchema(): Record<string, unknown> {
   const site = getSiteContent();
   const b = site.business;
-  const origin = b.siteUrl;
+  const origin = b.siteUrl.replace(/\/$/, "");
   const days = [
     "Monday",
     "Tuesday",
@@ -19,18 +19,44 @@ export function siteSchema(): Record<string, unknown> {
     "Sunday",
   ];
 
+  const serviceOffers = site.servicesSection.items.map((item) => ({
+    "@type": "Offer",
+    itemOffered: {
+      "@type": "Service",
+      name: item.title,
+      description: item.description,
+      provider: { "@id": `${origin}/#business` },
+      areaServed: { "@type": "City", name: b.city },
+    },
+  }));
+
+  const categoryOffers = site.categoriesSection.items.map((item) => ({
+    "@type": "Offer",
+    itemOffered: {
+      "@type": "Product",
+      name: item.title,
+      description: item.description,
+      image: `${origin}${item.image.src}`,
+    },
+  }));
+
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "GardenStore",
+        "@type": ["GardenStore", "LocalBusiness", "Store"],
         "@id": `${origin}/#business`,
         name: b.name,
         alternateName: b.alternateName,
         description: site.meta.description,
         url: `${origin}/`,
         telephone: b.phoneTel,
-        image: `${origin}${site.hero.image.src}`,
+        image: [
+          `${origin}${site.hero.image.src}`,
+          `${origin}${site.about.image.src}`,
+          `${origin}${site.meta.ogImage}`,
+        ],
+        logo: `${origin}/icon-512.png`,
         address: {
           "@type": "PostalAddress",
           streetAddress: `${b.street}، ${b.district}`,
@@ -59,13 +85,35 @@ export function siteSchema(): Record<string, unknown> {
           bestRating: "5",
           reviewCount: b.rating.count,
         },
-        areaServed: { "@type": "City", name: b.city },
+        areaServed: [
+          { "@type": "City", name: b.city },
+          { "@type": "AdministrativeArea", name: b.region },
+        ],
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: b.phoneTel,
+            contactType: "customer service",
+            availableLanguage: ["Arabic"],
+            areaServed: "SA",
+          },
+          {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            url: `https://wa.me/${b.whatsappNumber}`,
+            availableLanguage: ["Arabic"],
+          },
+        ],
+        sameAs: [b.mapsUrl],
+        makesOffer: [...serviceOffers, ...categoryOffers],
+        priceRange: "$$",
       },
       {
         "@type": "WebSite",
         "@id": `${origin}/#website`,
         url: `${origin}/`,
         name: b.name,
+        description: site.meta.description,
         inLanguage: "ar",
         publisher: { "@id": `${origin}/#business` },
       },
@@ -78,6 +126,10 @@ export function siteSchema(): Record<string, unknown> {
         inLanguage: "ar",
         isPartOf: { "@id": `${origin}/#website` },
         about: { "@id": `${origin}/#business` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${origin}${site.hero.image.src}`,
+        },
       },
       {
         "@type": "FAQPage",
@@ -90,6 +142,18 @@ export function siteSchema(): Record<string, unknown> {
             text: item.answer,
           },
         })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${origin}/#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: b.name,
+            item: `${origin}/`,
+          },
+        ],
       },
     ],
   };
