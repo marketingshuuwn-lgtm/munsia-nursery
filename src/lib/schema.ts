@@ -4,6 +4,9 @@ import { getSiteContent } from "@/lib/content";
  * JSON-LD structured data, built from the same typed content that
  * drives the UI. Only verified facts are asserted (rating, hours, geo,
  * phone, hasMap all come from the business's Google Maps listing).
+ *
+ * Categories are NOT marked as Product (no public prices) to avoid
+ * invalid Product rich-result warnings in Search Console.
  */
 export function siteSchema(): Record<string, unknown> {
   const site = getSiteContent();
@@ -27,16 +30,6 @@ export function siteSchema(): Record<string, unknown> {
       description: item.description,
       provider: { "@id": `${origin}/#business` },
       areaServed: { "@type": "City", name: b.city },
-    },
-  }));
-
-  const categoryOffers = site.categoriesSection.items.map((item) => ({
-    "@type": "Offer",
-    itemOffered: {
-      "@type": "Product",
-      name: item.title,
-      description: item.description,
-      image: `${origin}${item.image.src}`,
     },
   }));
 
@@ -105,7 +98,7 @@ export function siteSchema(): Record<string, unknown> {
           },
         ],
         sameAs: [b.mapsUrl],
-        makesOffer: [...serviceOffers, ...categoryOffers],
+        makesOffer: serviceOffers,
         priceRange: "$$",
       },
       {
